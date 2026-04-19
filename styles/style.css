@@ -148,63 +148,65 @@ body {
 .nav-mobile-cta { display: none; }
 
 @media (max-width: 950px) {
-    /* Navbar ကို ဖုန်း screen မှာ သေချာမြင်ရအောင် ပြန်ပြင်ခြင်း */
+    /* Navbar ကို ညာဘက်မှာ မကပ်စေဘဲ အပေါ်မှာပဲ ပုံမှန်အတိုင်းထားမယ် */
     .navbar {
-        height: 65px; /* Navbar အမြင့်ကို နည်းနည်းလျှော့မယ် */
-        width: 92%;
-        margin: 10px auto; /* အပေါ်ကနေ နည်းနည်းပဲ ခွာမယ် */
-        background: rgba(255, 255, 255, 0.8) !important; /* ဖုန်းမှာ ပိုထင်အောင် opacity တင်လိုက်ပါ */
-        padding: 0 15px;
+        height: auto;
+        padding: 10px 0;
+        width: 95%;
+        position: relative; /* Fixed အစား Relative သုံးပြီး အပေါ်မှာပဲ ထားပါမယ် */
+        top: 0;
+        margin: 10px auto;
+        flex-direction: column; /* လိုအပ်ရင် အပေါ်အောက် စီဖို့ */
+    }
+
+    .nav-container {
+        width: 90%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 
     .menu-toggle {
-        display: block; /* Hamburger icon ကို ပြမယ် */
-        z-index: 1001;
+        display: block; /* Hamburger icon ပြမယ် */
     }
 
-    .nav-cta {
-        display: none; /* Desktop က button ကို ဖျောက်ထားမယ် */
-    }
-
-    /* ဖုန်းမှာ ပေါ်လာမယ့် Menu List ပုံစံ */
+    /* ညာဘက်ခြမ်းက ထွက်လာတဲ့ menu ကို အပေါ်ကနေ ကျလာတဲ့ ပုံစံပြောင်းခြင်း */
     .nav-links {
-        position: fixed;
-        right: -100%; /* အစမှာ ဖျောက်ထားမယ် */
-        top: 0;
+        position: absolute;
+        top: 100%; /* Navbar ရဲ့ အောက်ခြေကနေ စပေါ်မယ် */
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
         flex-direction: column;
-        background: rgba(255, 255, 255, 0.98); /* Menu ဖွင့်ရင် နောက်ခံကို အဖြူရောင် လုံးဝပေးမယ် */
-        backdrop-filter: blur(20px);
-        width: 80%; /* Screen ရဲ့ ၈၀ ရာခိုင်နှုန်းအပြည့် ယူမယ် */
-        height: 100vh;
-        padding-top: 80px;
-        transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
-        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-        z-index: 1000;
+        display: none; /* အစမှာ ဖျောက်ထားမယ် */
+        padding: 20px 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     }
 
+    /* Menu ဖွင့်လိုက်ရင် အောက်ကို ကျလာမယ် */
     .nav-links.active {
-        right: 0; /* Menu ပွင့်လာတဲ့အခါ */
+        display: flex;
     }
 
     .nav-item {
-        margin: 15px 0;
+        margin: 10px 0;
         width: 100%;
-        justify-content: flex-start;
-        padding-left: 30px;
+        justify-content: center;
     }
 
-    .nav-item a {
-        font-size: 18px; /* စာလုံးအရွယ်အစားကို ဖုန်းနဲ့အဆင်ပြေအောင် ညှိမယ် */
-        width: 100%;
+    .nav-cta {
+        display: none; /* Desktop က Donate button ကို ဖျောက်ထားမယ် */
     }
 
     .nav-mobile-cta {
         display: block;
-        margin-top: 20px;
-        padding: 0 30px;
+        margin-top: 10px;
     }
 }
-
 .container {
     width: 90%;
     max-width: 1100px; 
